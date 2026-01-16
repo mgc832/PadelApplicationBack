@@ -1,0 +1,45 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+left to right direction
+
+' ===== Clases =====
+
+abstract class Usuario {
+  id : Long
+  nombre : String
+  apellidos : String
+  email : String
+  dni : String
+  telefono : String
+  activo : boolean
+  fechaRegistro : Instant
+}
+
+class Jugador {
+}
+
+class Propietario {
+}
+
+class Credenciales {
+  id : Long
+  passwordHash : String
+}
+
+class Club {
+  id : Long
+  nombre : String
+  direccion : String
+  telefono : String
+}
+
+' ===== Relaciones =====
+
+Usuario <|-- Jugador
+Usuario <|-- Propietario
+
+Usuario "1" -- "1" Credenciales : tiene
+Propietario "1" -- "0..*" Club : posee
+
+@enduml
